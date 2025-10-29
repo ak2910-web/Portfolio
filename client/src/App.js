@@ -20,24 +20,34 @@ function App() {
 
   return (
     <Routes>
-      <Route 
-        path="/login" 
-        element={!isAuthenticated ? <Login /> : <Navigate to="/dashboard" />} 
-      />
-      <Route 
-        path="/register" 
-        element={!isAuthenticated ? <Register /> : <Navigate to="/dashboard" />} 
-      />
-      <Route
-        path="/"
-        element={isAuthenticated ? <Layout /> : <Navigate to="/login" />}
-      >
-        <Route index element={<Navigate to="/dashboard" />} />
-        <Route path="dashboard" element={<Dashboard />} />
-        <Route path="candidates" element={<Candidates />} />
-        <Route path="jobs" element={<Jobs />} />
-        <Route path="shortlist" element={<Shortlist />} />
-        <Route path="profile" element={<Profile />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      
+      {/* Public home route */}
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Dashboard />} />
+        
+        {/* Protected routes - redirect to login if not authenticated */}
+        <Route
+          path="dashboard"
+          element={isAuthenticated ? <Dashboard /> : <Navigate to="/login" state={{ from: '/dashboard' }} />}
+        />
+        <Route
+          path="candidates"
+          element={isAuthenticated ? <Candidates /> : <Navigate to="/login" state={{ from: '/candidates' }} />}
+        />
+        <Route
+          path="jobs"
+          element={isAuthenticated ? <Jobs /> : <Navigate to="/login" state={{ from: '/jobs' }} />}
+        />
+        <Route
+          path="shortlist"
+          element={isAuthenticated ? <Shortlist /> : <Navigate to="/login" state={{ from: '/shortlist' }} />}
+        />
+        <Route
+          path="profile"
+          element={isAuthenticated ? <Profile /> : <Navigate to="/login" state={{ from: '/profile' }} />}
+        />
       </Route>
     </Routes>
   );

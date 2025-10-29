@@ -1,6 +1,8 @@
 import React from 'react';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
 import {
   Users,
   Briefcase,
@@ -9,7 +11,9 @@ import {
   Clock,
   CheckCircle,
   AlertCircle,
-  XCircle
+  XCircle,
+  LogIn,
+  UserPlus
 } from 'lucide-react';
 
 const DashboardContainer = styled.div`
@@ -90,7 +94,7 @@ const StatChange = styled.div`
 
 const ContentGrid = styled.div`
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: ${props => props.public ? '1fr' : '2fr 1fr'};
   gap: 1.5rem;
   
   @media (max-width: 768px) {
@@ -189,7 +193,130 @@ const ActionButton = styled.button`
   }
 `;
 
+const WelcomeSection = styled.div`
+  text-align: center;
+  padding: 4rem 1rem;
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+  margin-bottom: 2rem;
+`;
+
+const WelcomeTitle = styled.h1`
+  font-size: 2.5rem;
+  color: #1e293b;
+  margin-bottom: 1rem;
+`;
+
+const WelcomeText = styled.p`
+  color: #64748b;
+  font-size: 1.125rem;
+  margin-bottom: 2rem;
+`;
+
+const ButtonGroup = styled.div`
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+`;
+
+const Button = styled(Link)`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  
+  ${props => props.primary ? `
+    background: #667eea;
+    color: white;
+    &:hover {
+      background: #5a67d8;
+    }
+  ` : `
+    background: white;
+    color: #667eea;
+    border: 2px solid #667eea;
+    &:hover {
+      background: #f8fafc;
+    }
+  `}
+`;
+
 const Dashboard = () => {
+  const { isAuthenticated, user } = useAuth();
+
+  if (!isAuthenticated) {
+    return (
+      <DashboardContainer>
+        <WelcomeSection>
+          <WelcomeTitle>Welcome to Resume Shortlisting System</WelcomeTitle>
+          <WelcomeText>
+            Streamline your hiring process with AI-powered resume analysis and candidate shortlisting.
+            Join us to get started!
+          </WelcomeText>
+          <ButtonGroup>
+            <Button to="/register" primary>
+              <UserPlus size={20} />
+              Sign Up Now
+            </Button>
+            <Button to="/login">
+              <LogIn size={20} />
+              Sign In
+            </Button>
+          </ButtonGroup>
+        </WelcomeSection>
+        
+        <StatsGrid>
+          <StatCard
+            whileHover={{ y: -5 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            <StatHeader>
+              <StatIcon color="#667eea">
+                <Users size={24} />
+              </StatIcon>
+            </StatHeader>
+            <StatValue>1,000+</StatValue>
+            <StatLabel>Active Users</StatLabel>
+          </StatCard>
+          
+          <StatCard
+            whileHover={{ y: -5 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            <StatHeader>
+              <StatIcon color="#059669">
+                <Briefcase size={24} />
+              </StatIcon>
+            </StatHeader>
+            <StatValue>500+</StatValue>
+            <StatLabel>Jobs Posted</StatLabel>
+          </StatCard>
+          
+          <StatCard
+            whileHover={{ y: -5 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            <StatHeader>
+              <StatIcon color="#eab308">
+                <Star size={24} />
+              </StatIcon>
+            </StatHeader>
+            <StatValue>98%</StatValue>
+            <StatLabel>Satisfaction Rate</StatLabel>
+          </StatCard>
+        </StatsGrid>
+      </DashboardContainer>
+    );
+  }
+  
   const stats = [
     {
       label: 'Total Candidates',

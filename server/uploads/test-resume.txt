@@ -1,0 +1,38 @@
+John Doe
+Senior Full Stack Developer
+Email: john.doe@example.com
+Phone: +1234567890
+
+Summary:
+Experienced Full Stack Developer with 6 years of experience building scalable web applications using React.js and Node.js. Proven track record of delivering high-quality solutions and leading development teams.
+
+Skills:
+- JavaScript/TypeScript
+- React.js
+- Node.js
+- MongoDB
+- Express.js
+- RESTful APIs
+- Git/GitHub
+- Docker
+- AWS
+- Test-Driven Development
+
+Experience:
+Tech Lead, XYZ Company (2020-Present)
+- Led development of enterprise web applications using React and Node.js
+- Implemented microservices architecture using Docker and AWS
+- Mentored junior developers and conducted code reviews
+
+Senior Developer, ABC Corp (2017-2020)
+- Developed and maintained multiple full-stack applications
+- Implemented CI/CD pipelines using GitHub Actions
+- Reduced application load time by 40% through optimization
+
+Education:
+Bachelor of Science in Computer Science
+University of Technology (2013-2017)
+
+Languages:
+- English (Native)
+- Spanish (Professional)

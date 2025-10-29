@@ -11,16 +11,19 @@ const candidateRoutes = require('./routes/candidates');
 const jobRoutes = require('./routes/jobs');
 const uploadRoutes = require('./routes/upload');
 const shortlistRoutes = require('./routes/shortlist');
+const analysisRoutes = require('./routes/analysis');
 
 const app = express();
+// When running behind proxies/load balancers (or in some containerized/dev envs)
+// trust proxy so express-rate-limit can correctly read the client's IP from
+// the X-Forwarded-For header instead of throwing a validation error.
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 5000;
 
 // Security middleware
 app.use(helmet());
-app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:3000',
-  credentials: true
-}));
+// In development, allow all origins
+app.use(cors());
 
 // Rate limiting
 const limiter = rateLimit({
@@ -50,6 +53,7 @@ app.use('/api/candidates', candidateRoutes);
 app.use('/api/jobs', jobRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/shortlist', shortlistRoutes);
+app.use('/api/analysis', analysisRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

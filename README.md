@@ -61,41 +61,41 @@ A comprehensive AI-powered resume shortlisting system built with React and Node.
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
-   cd resume-shortlisting-system
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm run install-all
-   ```
-
-3. **Set up environment variables**
-   ```bash
-   cp server/.env.example server/.env
-   ```
-   
-   Edit `server/.env` with your configuration:
-   ```env
-   NODE_ENV=development
-   PORT=5000
-   MONGODB_URI=mongodb://localhost:27017/resume-shortlisting
-   JWT_SECRET=your-super-secret-jwt-key-here
-   CLIENT_URL=http://localhost:3000
-   UPLOAD_DIR=uploads
-   MAX_FILE_SIZE=10485760
-   ```
-
-4. **Start the development servers**
-   ```bash
-   npm run dev
-   ```
-
-   This will start both the backend (port 5000) and frontend (port 3000) servers.
-
-### Manual Setup
-
-If you prefer to set up each part separately:
+      git clone <repository-url>
+         cd resume-shortlisting-system
+            ```
+            
+            2. **Install dependencies**
+               ```bash
+                  npm run install-all
+                     ```
+                     
+                     3. **Set up environment variables**
+                        ```bash
+                           cp server/.env.example server/.env
+                              ```
+                                 
+                                    Edit `server/.env` with your configuration:
+                                       ```env
+                                          NODE_ENV=development
+                                             PORT=5000
+                                                MONGODB_URI=mongodb://localhost:27017/resume-shortlisting
+                                                   JWT_SECRET=your-super-secret-jwt-key-here
+                                                      CLIENT_URL=http://localhost:3000
+                                                         UPLOAD_DIR=uploads
+                                                            MAX_FILE_SIZE=10485760
+                                                               ```
+                                                               
+                                                               4. **Start the development servers**
+                                                                  ```bash
+                                                                     npm run dev
+                                                                        ```
+                                                                        
+                                                                           This will start both the backend (port 5000) and frontend (port 3000) servers.
+                                                                           
+                                                                           ### Manual Setup
+                                                                           
+                                                                           If you prefer to set up each part separately:
 
 1. **Backend Setup**
    ```bash

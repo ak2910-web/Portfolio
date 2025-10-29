@@ -117,3 +117,5 @@ const GlobalStyles = createGlobalStyle`
     animation: fadeIn 0.3s ease-out;
   }
 `;
+
+export default GlobalStyles;

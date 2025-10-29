@@ -13,6 +13,8 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import toast from 'react-hot-toast';
+import { useNavigate } from 'react-router-dom';
 
 const SidebarContainer = styled(motion.aside)`
   position: fixed;
@@ -153,8 +155,9 @@ const LogoutButton = styled.button`
 `;
 
 const Sidebar = ({ isOpen }) => {
-  const { user, logout } = useAuth();
+  const { user, logout, isAuthenticated } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
 
   const navItems = [
     { path: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
@@ -182,37 +185,74 @@ const Sidebar = ({ isOpen }) => {
       </SidebarHeader>
 
       <Nav>
-        {navItems.map((item) => (
-          <NavItem
-            key={item.path}
-            to={item.path}
-            isActive={location.pathname === item.path}
-          >
-            <item.icon size={20} />
-            <NavText isOpen={isOpen}>{item.label}</NavText>
-          </NavItem>
-        ))}
+        {navItems.map((item) => {
+          if (isAuthenticated) {
+            return (
+              <NavItem
+                key={item.path}
+                to={item.path}
+                isActive={location.pathname === item.path}
+              >
+                <item.icon size={20} />
+                <NavText isOpen={isOpen}>{item.label}</NavText>
+              </NavItem>
+            );
+          }
+
+          // If user is not authenticated, prevent navigation and prompt to login later
+          return (
+            <NavItem
+              as="button"
+              key={item.path}
+              onClick={(e) => {
+                e.preventDefault();
+                toast('Please sign in to access this section');
+              }}
+              style={{ textAlign: 'left', width: '100%', background: 'transparent', border: 'none' }}
+            >
+              <item.icon size={20} />
+              <NavText isOpen={isOpen}>{item.label}</NavText>
+            </NavItem>
+          );
+        })}
       </Nav>
 
       <SidebarFooter>
-        <UserInfo isOpen={isOpen}>
-          <UserAvatar>
-            {user?.name?.charAt(0)?.toUpperCase()}
-          </UserAvatar>
-          <div>
-            <div style={{ fontWeight: 600, fontSize: '0.875rem' }}>
-              {user?.name}
+        {isAuthenticated ? (
+          <>
+            <UserInfo isOpen={isOpen}>
+              <UserAvatar>
+                {user?.name?.charAt(0)?.toUpperCase()}
+              </UserAvatar>
+              <div>
+                <div style={{ fontWeight: 600, fontSize: '0.875rem' }}>
+                  {user?.name}
+                </div>
+                <div style={{ fontSize: '0.75rem', opacity: 0.8 }}>
+                  {user?.role}
+                </div>
+              </div>
+            </UserInfo>
+
+            <LogoutButton onClick={handleLogout}>
+              <LogOut size={20} />
+              <NavText isOpen={isOpen}>Logout</NavText>
+            </LogoutButton>
+          </>
+        ) : (
+          <>
+            <div style={{ display: 'flex', gap: '0.5rem' }}>
+              <LogoutButton onClick={() => navigate('/login')}>
+                <LogOut size={18} />
+                <NavText isOpen={isOpen}>Sign In</NavText>
+              </LogoutButton>
+              <LogoutButton onClick={() => navigate('/register')}>
+                <LogOut size={18} />
+                <NavText isOpen={isOpen}>Sign Up</NavText>
+              </LogoutButton>
             </div>
-            <div style={{ fontSize: '0.75rem', opacity: 0.8 }}>
-              {user?.role}
-            </div>
-          </div>
-        </UserInfo>
-        
-        <LogoutButton onClick={handleLogout}>
-          <LogOut size={20} />
-          <NavText isOpen={isOpen}>Logout</NavText>
-        </LogoutButton>
+          </>
+        )}
       </SidebarFooter>
     </SidebarContainer>
   );
